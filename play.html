@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ludskyoai.goatcounter.com; connect-src 'self' https://ludskyoai.goatcounter.com wss://niknuntekmzfwnffrqng.supabase.co https://niknuntekmzfwnffrqng.supabase.co; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Pripoj sa do hry – Ľudsky o AI</title>
 <meta name="description" content="Zadaj kód od učiteľa a lez s triedou na vrchol. Hra o umelej inteligencii, bez registrácie.">
 <meta name="robots" content="noindex">
@@ -29,7 +30,7 @@ body.ingame .top,body.ingame .beta-bar,body.ingame .foot{display:none}
 <script src="assets/stats.js"></script>
 </head>
 <body>
-<div class="beta-bar" role="note">Toto je beta verzia stránky. Stále na nej pracujeme.</div>
+<div class="beta-bar" role="note">Stránka je v beta verzii a stále ju vylepšujeme. Nápad alebo chyba? <a href="mailto:info@ludskyoai.sk">info@ludskyoai.sk</a></div>
 <header id="site-header"></header>
 <main id="obsah" class="pl-wrap" aria-live="polite">
 
@@ -333,7 +334,7 @@ body.ingame .top,body.ingame .beta-bar,body.ingame .foot{display:none}
     if (!m.correct && btns[S.choice]) btns[S.choice].classList.add('bad');
     S.ledge = m.ledge;
     if (m.correct) {
-      $('#qFb').innerHTML = '<div class="pl-fb ok"><b>✅ Správne! ' + (S.mode === 'race' ? 'Lezieš na rímsu ' + m.ledge + '.' : 'Pomohol si celej triede.') + '</b>' + esc(m.why) + '</div>';
+      $('#qFb').innerHTML = '<div class="pl-fb ok"><b>✅ Správne! ' + (S.mode === 'race' ? 'Lezieš na rímsu ' + (Math.round(+m.ledge) || 0) + '.' : 'Pomohol si celej triede.') + '</b>' + esc(m.why) + '</div>';
       if (m.done) { S.done = true; setTimeout(function () { if (S.phase === 'running') doneScreen(mineOf(S.board), S.board); }, 1500); return; }
       nextTimer = setTimeout(askNext, 1800);
     } else {
