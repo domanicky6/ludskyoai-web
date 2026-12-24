@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ludskyoai.goatcounter.com; connect-src 'self' https://ludskyoai.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://ludskyoai.sk/zaciatok.html">
 <title>Začíname s AI – pokojne, krok za krokom – Ľudsky o AI</title>
 <meta name="description" content="Máš z AI zmiešané pocity? Začni pokojne: 7 malých krokov na 5 minút denne, prvé otázky na skopírovanie, pravidlá bezpečia a slovníček bez strachu.">
 <meta property="og:title" content="Začíname s AI – pokojne, krok za krokom">
@@ -72,12 +74,12 @@ details.term div{padding:0 1.2rem 1.1rem;line-height:1.6;color:var(--ink2)}
 .next .e{font-size:2.4rem}
 .next b{font-size:1.25rem}
 .next span{color:var(--ink2);line-height:1.5}
-.beta-bar{background:#C62828;color:#FFFFFF;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px}
+.beta-bar{background:#FFF3CF;color:#17153B;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px;border-bottom:1px solid #EBD9A2}.beta-bar a{color:inherit;font-weight:800}
 </style>
 <script src="assets/stats.js"></script>
 </head>
 <body>
-<div class="beta-bar" role="note">Toto je beta verzia stránky. Stále na nej pracujeme.</div>
+<div class="beta-bar" role="note">Stránka je v beta verzii a stále ju vylepšujeme. Nápad alebo chyba? <a href="mailto:info@ludskyoai.sk">info@ludskyoai.sk</a></div>
 <header id="site-header"></header>
 <main id="obsah">
 
@@ -260,5 +262,6 @@ details.term div{padding:0 1.2rem 1.1rem;line-height:1.6;color:var(--ink2)}
   document.getElementById('terms').innerHTML = TERMS.map(function (t) { return '<details class="term"><summary>' + esc(t[0]) + '</summary><div>' + esc(t[1]) + '</div></details>'; }).join('');
 })();
 </script>
+<script src="assets/guide.js" defer></script>
 </body>
 </html>
