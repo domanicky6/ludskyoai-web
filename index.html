@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ludskyoai.goatcounter.com; connect-src 'self' https://ludskyoai.goatcounter.com; font-src 'self'; media-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://ludskyoai.sk/">
 <title>Ľudsky o AI – AI po slovensky</title>
 <meta name="description" content="Novinky o AI po slovensky – krátko, zrozumiteľne a vždy so zdrojom a dátumom. Rady, návody a hry pre deti, rodičov aj seniorov.">
 <meta property="og:title" content="Ľudsky o AI – AI po slovensky">
@@ -107,14 +109,14 @@ a{color:#17153B}a:hover{color:#3A3770}
 .pk-doors .pk-grid{margin-top:18px}
 .pk-more{margin:24px 0 0;font-size:17px;font-weight:600;color:#36335E}
 .pk-more a{color:#17153B;font-weight:800}
-.beta-bar{background:#C62828;color:#FFFFFF;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px}
+.beta-bar{background:#FFF3CF;color:#17153B;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px;border-bottom:1px solid #EBD9A2}.beta-bar a{color:inherit;font-weight:800}
 @media (max-width:640px){.ludko-btn{width:220px!important}}
 .pk-tile i{font-style:normal;font-weight:800;margin-top:auto;padding-top:6px}
 </style>
 <script src="assets/stats.js"></script>
 </head>
 <body>
-<div class="beta-bar" role="note">Toto je beta verzia stránky. Stále na nej pracujeme.</div>
+<div class="beta-bar" role="note">Stránka je v beta verzii a stále ju vylepšujeme. Nápad alebo chyba? <a href="mailto:info@ludskyoai.sk">info@ludskyoai.sk</a></div>
 <div id="app" v-cloak>
 <div :class="rootClass" style="font-family: Montserrat, system-ui, sans-serif; color: #17153B; background: #FFFFFF; width: 100%; box-sizing: border-box; overflow-x: clip">
 
@@ -631,5 +633,6 @@ renderVals() {
 mountPage(Component);
 </script>
 <script src="assets/pribeh.js"></script>
+<script src="assets/guide.js" defer></script>
 </body>
 </html>
