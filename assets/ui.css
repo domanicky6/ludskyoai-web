@@ -86,3 +86,8 @@ button{font-family:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 @media print{.top,.foot,.noprint{display:none!important}body{background:#fff}.sec{padding:1rem 0}.card{box-shadow:none}}
+
+/* Rezervované miesto pre hlavičku a obsah, kým ich ui.js a skripty stránky nedokreslia (bez poskakovania stránky). */
+#site-header:empty{display:block;height:67px;border-bottom:1px solid #E6E5F0}
+@media (min-width:981px){#site-header:empty{height:72px}}
+main#obsah{min-height:calc(100vh - 100px)}

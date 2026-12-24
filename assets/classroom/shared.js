@@ -64,6 +64,7 @@
   /* Mountain drawing. One SVG per goal (number of ledges); players are <g> elements keyed by pid,
      moved with a CSS transition so the climb is animated. */
   function Mountain(el, goal, opts) {
+    goal = Math.max(2, Math.min(20, Math.round(+goal) || 6)); // the goal can arrive over the shared board channel
     opts = opts || {};
     var VW = 1000, VH = 600, pts = [], i;
     for (i = 0; i <= goal; i++) {

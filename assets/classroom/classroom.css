@@ -1,5 +1,5 @@
 /* Ľudsky o AI – classroom games (classroom.html, play.html). Builds on assets/ui.css. */
-.beta-bar{background:#C62828;color:#FFFFFF;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px}
+.beta-bar{background:#FFF3CF;color:#17153B;text-align:center;font:600 13px/1.4 Montserrat,system-ui,sans-serif;padding:6px 16px;border-bottom:1px solid #EBD9A2}.beta-bar a{color:inherit;font-weight:800}
 .cr-main{min-height:70vh}
 .cr-screen{animation:slideUp .4s ease both}
 .cr-pad{padding:2.2rem 0 3.5rem}

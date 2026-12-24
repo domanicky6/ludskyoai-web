@@ -12,7 +12,9 @@
     var ans = null;          // { key, choice | value, acked }
     var wager = null, retry = 0, deadline = 0, timer = 0;
 
-    function pts(n) { return n + ' ' + C.plural(Math.abs(n), 'bod', 'body', 'bodov'); }
+    // Everything on the shared board channel can be forged by any player: numbers go through num(), text through esc().
+    function num(n) { n = Math.round(+n); return isFinite(n) ? n : 0; }
+    function pts(n) { n = num(n); return n + ' ' + C.plural(Math.abs(n), 'bod', 'body', 'bodov'); }
     function me() { return ctx.me().pid; }
 
     function onBoard(board) {
@@ -29,21 +31,21 @@
     }
 
     function head(q) {
-      return '<div class="pl-hud"><span class="cr-pill">' + esc(ctx.me().avatar + ' ' + ctx.me().name) + '</span><span class="cr-pill">⭐ <span id="pqScore"></span></span><span class="cr-pill">Kolo ' + (q.ri + 1) + '/' + q.rn + '</span><span class="cr-pill" id="pqTime" hidden></span></div>';
+      return '<div class="pl-hud"><span class="cr-pill">' + esc(ctx.me().avatar + ' ' + ctx.me().name) + '</span><span class="cr-pill">⭐ <span id="pqScore"></span></span><span class="cr-pill">Kolo ' + (num(q.ri) + 1) + '/' + num(q.rn) + '</span><span class="cr-pill" id="pqTime" hidden></span></div>';
     }
     function build(q) {
       var r = q.round, h = '';
       if (q.phase === 'intro') {
-        h = '<div class="pl-card pq-round"><div class="qz-big">' + r.emoji + '</div><span class="kicker">Kolo ' + (q.ri + 1) + ' z ' + q.rn + '</span><h1 class="cr-h1">' + esc(r.title) + '</h1>' +
-          '<p>' + r.nq + ' ' + C.plural(r.nq, 'otázka', 'otázky', 'otázok') + '. Za správnu odpoveď 1 bod.</p><div id="pqJoker"></div><p class="cr-muted">Čakáme, kým učiteľ spustí kolo.</p></div>';
+        h = '<div class="pl-card pq-round"><div class="qz-big">' + esc(r.emoji) + '</div><span class="kicker">Kolo ' + (num(q.ri) + 1) + ' z ' + num(q.rn) + '</span><h1 class="cr-h1">' + esc(r.title) + '</h1>' +
+          '<p>' + num(r.nq) + ' ' + C.plural(num(r.nq), 'otázka', 'otázky', 'otázok') + '. Za správnu odpoveď 1 bod.</p><div id="pqJoker"></div><p class="cr-muted">Čakáme, kým učiteľ spustí kolo.</p></div>';
       } else if (q.phase === 'wager') {
         h = '<div class="pl-card pq-round"><div class="qz-big">💰</div><h1 class="cr-h1">Finálna stávka</h1><p>Koľko bodov vsadíte? Za správnu odpoveď ich získate, za nesprávnu stratíte.</p>' +
           '<div class="pq-wager" id="pqWager"></div><p class="pq-state" id="pqWState"></p></div>';
       } else if (q.phase === 'question' || q.phase === 'reveal') {
         var rev = q.phase === 'reveal';
-        h = '<div class="pl-card"><span class="kicker">' + r.emoji + ' ' + esc(r.title) + ' · ' + q.q.n + '/' + q.q.of + '</span><p class="pl-q">' + esc(q.q.text) + '</p>';
+        h = '<div class="pl-card"><span class="kicker">' + esc(r.emoji) + ' ' + esc(r.title) + ' · ' + num(q.q.n) + '/' + num(q.q.of) + '</span><p class="pl-q">' + esc(q.q.text) + '</p>';
         if (q.q.est) {
-          h += rev ? '<div class="qz-est">Správne: <b>' + q.reveal.answer + '</b></div>'
+          h += rev ? '<div class="qz-est">Správne: <b>' + num(q.reveal.answer) + '</b></div>'
             : '<input class="pq-num" id="pqNum" type="number" inputmode="numeric" placeholder="napr. 1999" aria-label="Váš tip"><button type="button" class="btn yel" id="pqSend" style="width:100%;margin-top:.8rem">Odoslať tip</button>';
         } else {
           h += '<div class="pq-ans">' + q.q.options.map(function (o, i) {
@@ -52,7 +54,7 @@
         }
         h += '<div id="pqState" class="pq-state"></div>' + (rev ? '<div class="pl-fb ' + 'bad' + '" id="pqWhy" style="background:var(--yel2)">💡 ' + esc(q.reveal.why) + '</div>' : '') + '</div>';
       } else if (q.phase === 'scores') {
-        h = '<div class="pl-card pq-round"><span class="kicker">Po kole ' + (q.ri + 1) + '</span><h1 class="cr-h1" id="pqPos"></h1><div class="pq-score" id="pqBig"></div><ol class="qz-scores" id="pqTop" style="margin-top:1rem"></ol><p class="cr-muted">Pozrite sa na tabuľu.</p></div>';
+        h = '<div class="pl-card pq-round"><span class="kicker">Po kole ' + (num(q.ri) + 1) + '</span><h1 class="cr-h1" id="pqPos"></h1><div class="pq-score" id="pqBig"></div><ol class="qz-scores" id="pqTop" style="margin-top:1rem"></ol><p class="cr-muted">Pozrite sa na tabuľu.</p></div>';
       }
       root.innerHTML = head(q) + h;
       if (q.phase === 'question' && ans && ans.key !== q.key) ans = null;
@@ -80,7 +82,7 @@
         }
       }
       if (q.phase === 'wager') {
-        var max = Math.max(0, Math.min(q.maxWager, mine.s || 0)), wb = $('#pqWager');
+        var max = Math.max(0, Math.min(num(q.maxWager), num(mine.s), 10)), wb = $('#pqWager');
         if (wb.childElementCount !== max + 1) {
           wb.innerHTML = Array.apply(null, { length: max + 1 }).map(function (_, i) { return '<button type="button" data-w="' + i + '" aria-pressed="false">' + i + '</button>'; }).join('');
           wb.onclick = function (e) {
@@ -98,11 +100,11 @@
           x.classList.toggle('sel', !!ans && ans.choice === +x.dataset.c);
           x.onclick = function () { if (ans) return; choose({ choice: +x.dataset.c }); };
         });
-        var send = $('#pqSend'), num = $('#pqNum');
+        var send = $('#pqSend'), inp = $('#pqNum');
         if (send) {
-          if (ans) { send.disabled = true; num.disabled = true; if (ans.value != null) num.value = ans.value; }
-          send.onclick = function () { var v = parseInt(num.value, 10); if (!isFinite(v)) { num.focus(); return; } choose({ value: v }); };
-          num.onkeydown = function (e) { if (e.key === 'Enter') send.onclick(); };
+          if (ans) { send.disabled = true; inp.disabled = true; if (ans.value != null) inp.value = ans.value; }
+          send.onclick = function () { var v = parseInt(inp.value, 10); if (!isFinite(v)) { inp.focus(); return; } choose({ value: v }); };
+          inp.onkeydown = function (e) { if (e.key === 'Enter') send.onclick(); };
         }
         $('#pqState').textContent = ans ? (ans.acked ? '✓ Odpoveď je odoslaná. Čakáme na ostatných.' : 'Odosielam…') : '';
       }
@@ -119,13 +121,13 @@
         else if (d > 0) st.innerHTML = '<span style="color:#1B7F34">✅ Správne! +' + pts(d) + (mine.j === 1 && q.round.kind === 'mc' ? ' (so žolíkom)' : '') + '</span>';
         else if (d < 0) st.innerHTML = '<span style="color:#C62828">❌ Nesprávne. ' + pts(d) + '</span>';
         else st.textContent = q.q.est ? 'Tentoraz to nevyšlo. Najbližší tip získal body.' : '❌ Tentoraz nie. Nevadí!';
-        if (q.q.est && ans && ans.value != null) st.innerHTML += '<br><span class="cr-muted">Váš tip: ' + ans.value + '</span>';
+        if (q.q.est && ans && ans.value != null) st.innerHTML += '<br><span class="cr-muted">Váš tip: ' + num(ans.value) + '</span>';
       }
       if (q.phase === 'scores') {
         $('#pqPos').textContent = mine.pos ? mine.pos + '. miesto' : 'Poradie';
         $('#pqBig').textContent = pts(mine.s || 0);
         $('#pqTop').innerHTML = (b.players || []).slice(0, 3).map(function (p, i) {
-          return '<li class="top"><span class="pl">' + (i + 1) + '.</span><span>' + p.a + '</span><span>' + esc(p.n) + '</span><span class="lv">' + p.s + '</span></li>';
+          return '<li class="top"><span class="pl">' + (i + 1) + '.</span><span>' + esc(p.a) + '</span><span>' + esc(p.n) + '</span><span class="lv">' + num(p.s) + '</span></li>';
         }).join('');
       }
     }
