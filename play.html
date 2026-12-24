@@ -159,7 +159,11 @@ body.ingame .top,body.ingame .beta-bar,body.ingame .foot{display:none}
       if (b.phase === 'closed' || b.phase === 'finished') return codeErr('Táto hra už skončila. Opýtaj sa učiteľa na nový kód.');
       S.names = b.names || 'list'; S.game = b.game || 'race';
       codeErr(''); renderName(); show('sName');
-    }, function () { disconnect(); codeErr('Hru s kódom ' + code + ' sme nenašli. Skontroluj kód a či má učiteľ hru otvorenú.'); });
+    }, function () {
+      var down = !rt || rt.status() !== 'online';
+      disconnect();
+      codeErr(down ? 'Server hry teraz neodpovedá. Skús to o chvíľu znova. Ak to nepôjde, povedz to učiteľovi.' : 'Hru s kódom ' + code + ' sme nenašli. Skontroluj kód a či má učiteľ hru otvorenú.');
+    });
   });
 
   function connectMain(onFound, onMissing) {

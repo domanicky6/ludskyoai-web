@@ -94,6 +94,7 @@
         <button type="button" class="btn sm" data-action="new">Nová hra</button>
       </div>
     </div>
+    <div class="card" id="netHelp" role="alert" hidden style="margin-bottom:1.2rem;background:var(--red2)"><b>Server hry sa nedá spojiť.</b> Skontrolujte internet a skúste stránku obnoviť. Ak to nepomôže, je výpadok u nás. Napíšte nám na <a href="mailto:info@ludskyoai.sk">info@ludskyoai.sk</a>, opravíme to.</div>
     <div class="cr-join">
       <div>
         <span class="kicker" id="lobbyInfo"></span>
@@ -278,9 +279,15 @@
   });
 
   /* ---------- networking ---------- */
+  var netDownSince = 0, netTimer = 0;
   function setNet(s) {
     var txt = { online: 'Spojenie je v poriadku', connecting: 'Pripájam…', offline: 'Bez spojenia, skúšam znova…' }[s] || s;
     ['#netLobby', '#netGame'].forEach(function (id) { var el = $(id); if (!el) return; el.className = 'cr-status ' + s; el.querySelector('span').textContent = txt; });
+    // If the game server stays unreachable, say so plainly instead of spinning forever.
+    if (s === 'online') { netDownSince = 0; clearTimeout(netTimer); netTimer = 0; $('#netHelp').hidden = true; return; }
+    if (netDownSince) return;
+    netDownSince = Date.now();
+    netTimer = setTimeout(function () { netTimer = 0; if (netDownSince) $('#netHelp').hidden = false; }, 15000);
   }
   function startNetwork() {
     if (rt) rt.close();
